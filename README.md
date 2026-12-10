@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Netflix Movies and TV Shows — Data Analysis and Interactive Dashboard
 
 An end-to-end descriptive analysis of the supplied Netflix catalog snapshot. The project uses Python/pandas for repeatable preprocessing and aggregation and a static HTML/CSS/JavaScript dashboard for exploration.
@@ -23,3 +24,7 @@ Start with the [beginner user guide](documentation/user_guide.md). Read the [fin
 ## Scope and limitations
 
 This dataset describes titles, not customers or viewing activity. Findings are catalog counts and distributions. They cannot establish audience demand, popularity, revenue, profitability, licensing status, or causal effects. Multi-valued country and category fields are exploded for those breakdowns, so a title may contribute to more than one group. Full assumptions are documented in the project documents.
+=======
+# netflix-movies-tv-series
+Netflix Movies and TV Shows analysis explores content trends, genres, ratings, and country-wise distribution using Python and interactive dashboards.
+>>>>>>> 156c2f7ec02356cc0b4e8904801eda250b161ca5
