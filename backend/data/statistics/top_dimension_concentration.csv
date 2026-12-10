@@ -1,0 +1,21 @@
+dimension,value,title_count,percent_of_all_titles,percent_of_titles_with_dimension,denominator_titles_with_dimension
+country,United States,3690,41.9,46.26,7976
+country,India,1046,11.88,13.11,7976
+country,United Kingdom,806,9.15,10.11,7976
+country,Canada,445,5.05,5.58,7976
+country,France,393,4.46,4.93,7976
+country,Japan,318,3.61,3.99,7976
+country,Spain,232,2.63,2.91,7976
+country,South Korea,231,2.62,2.9,7976
+country,Germany,226,2.57,2.83,7976
+country,Mexico,169,1.92,2.12,7976
+category,International Movies,2752,31.25,31.25,8807
+category,Dramas,2427,27.56,27.56,8807
+category,Comedies,1674,19.01,19.01,8807
+category,International TV Shows,1351,15.34,15.34,8807
+category,Documentaries,869,9.87,9.87,8807
+category,Action & Adventure,859,9.75,9.75,8807
+category,TV Dramas,763,8.66,8.66,8807
+category,Independent Movies,756,8.58,8.58,8807
+category,Children & Family Movies,641,7.28,7.28,8807
+category,Romantic Movies,616,6.99,6.99,8807

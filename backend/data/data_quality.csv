@@ -1,0 +1,14 @@
+field,source_missing_count,cleaned_missing_count,invalid_count,recovered_count,notes
+show_id,0,0,0,0,Whitespace trimmed; missing values preserved.
+type,0,0,0,0,Whitespace trimmed; missing values preserved.
+title,0,0,0,0,Whitespace trimmed; missing values preserved.
+director,2634,2634,0,0,Comma-separated values trimmed; records retained when missing.
+cast,825,825,0,0,Comma-separated values trimmed; records retained when missing.
+country,831,831,0,0,Comma-separated values trimmed; records retained when missing.
+date_added,10,10,0,0,Parsed after trimming surrounding whitespace; source string retained in date_added_source.
+release_year,0,0,0,0,Converted to nullable integer; invalid nonblank values remain missing.
+rating,4,7,3,0,Runtime-like values on three Movies were moved to duration; original values retained in rating_source.
+duration,3,0,0,3,Movie units are minutes; TV Show units are seasons. Recovered values are flagged.
+listed_in,0,0,0,0,Comma-separated values trimmed; records retained.
+description,0,0,0,0,Whitespace trimmed; missing values preserved.
+duplicate_show_id,0,0,0,0,"Duplicate IDs are reported, never dropped by this function."

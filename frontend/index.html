@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111114">
+  <meta name="description" content="Explore descriptive insights from Netflix movie and TV show catalog data.">
+  <title>Netflix Catalog | Content Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <a class="brand" href="#overview" aria-label="Netflix content intelligence home"><span class="brand-mark">N</span><span>Content<span class="brand-light">Intel</span></span></a>
+      <p class="nav-heading">WORKSPACE</p>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span>Overview</a>
+        <a class="nav-link" href="#catalog"><span class="nav-icon">▥</span>Catalog mix</a>
+        <a class="nav-link" href="#geography"><span class="nav-icon">◎</span>Countries</a>
+        <a class="nav-link" href="#categories"><span class="nav-icon">▦</span>Genres</a>
+        <a class="nav-link" href="#trends"><span class="nav-icon">⌁</span>Trends</a>
+        <a class="nav-link" href="#ratings"><span class="nav-icon">◉</span>Ratings</a>
+        <a class="nav-link" href="#duration"><span class="nav-icon">◷</span>Duration</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="live-dot"></span><div><strong>Dataset snapshot</strong><small>Netflix titles · local analysis</small></div></div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Content overview</strong></div>
+        <div class="topbar-right"><span class="source-chip"><span class="live-dot"></span>Netflix catalog</span><span class="avatar" aria-label="Data analyst workspace">DA</span></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="hero-section">
+          <div><p class="eyebrow">CONTENT INTELLIGENCE <span class="eyebrow-line"></span> DATA EXPLORATION</p><h1>Netflix <span>catalog</span><br>at a glance.</h1><p class="hero-copy">Explore the shape, reach, and history of titles in the catalog snapshot.</p></div>
+          <div class="snapshot-card"><span class="snapshot-icon">✦</span><div><small>ANALYSIS SCOPE</small><strong>Catalog metadata</strong><span>Descriptive view · no viewing metrics</span></div></div>
+        </section>
+
+        <section class="filter-bar" aria-label="Dashboard filters">
+          <div class="filter-intro"><span class="filter-glyph">⌕</span><div><strong>Explore the catalog</strong><small>Adjust the view using the filters</small></div></div>
+          <label class="filter-control">CONTENT TYPE<select id="type-filter"><option value="All">All titles</option><option value="Movie">Movies</option><option value="TV Show">TV Shows</option></select></label>
+          <label class="filter-control search-control">SEARCH CATEGORIES<input id="search-filter" type="search" placeholder="Country, genre, rating…" autocomplete="off"></label>
+          <div class="year-filter"><span>RELEASE YEAR</span><label><input id="year-min" type="number" inputmode="numeric" placeholder="From" aria-label="Release year from"></label><span class="year-separator">to</span><label><input id="year-max" type="number" inputmode="numeric" placeholder="To" aria-label="Release year to"></label></div>
+          <button class="reset-button" id="reset-filters" type="button">Reset</button>
+        </section>
+
+        <div class="data-status" id="data-status" role="status"><span class="status-pulse"></span><span>Preparing dashboard…</span></div>
+
+        <section class="section-block" aria-labelledby="snapshot-title">
+          <div class="section-heading"><div><p class="eyebrow">THE BIG PICTURE</p><h2 id="snapshot-title">Catalog snapshot</h2></div><span class="section-meta">KEY METRICS</span></div>
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-primary"><div class="kpi-top"><span>Total titles</span><span class="kpi-icon">▤</span></div><strong id="kpi-total">—</strong><small>Unique catalog records</small><div class="kpi-accent"></div></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Movies</span><span class="kpi-icon">▣</span></div><strong id="kpi-movies">—</strong><small id="kpi-movie-share">Share of catalog</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>TV Shows</span><span class="kpi-icon">▤</span></div><strong id="kpi-tv">—</strong><small id="kpi-tv-share">Share of catalog</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Categories</span><span class="kpi-icon">▦</span></div><strong id="kpi-genres">—</strong><small>Distinct listed labels</small></article>
+          </div>
+        </section>
+
+        <section class="section-block" id="catalog" aria-labelledby="catalog-title">
+          <div class="section-heading"><div><p class="eyebrow">FORMAT MIX</p><h2 id="catalog-title">Movies &amp; TV Shows</h2></div><a class="text-link" href="#trends">Explore trends <span>↗</span></a></div>
+          <div class="chart-grid two-col">
+            <article class="chart-card"><div class="chart-heading"><div><h3>Titles by content type</h3><p>How is the catalog split by format?</p></div><span class="chart-menu" aria-hidden="true">•••</span></div><div class="chart-stage"><canvas id="content-type-chart" role="img" aria-label="Bar chart of titles by content type"></canvas><div class="chart-empty">Dataset results will appear here after backend connection.</div></div><div class="chart-footnote">Counts use unique show IDs. Catalog count does not indicate viewership.</div></article>
+            <article class="chart-card chart-callout"><div class="callout-orb">N</div><p class="eyebrow">CATALOG NOTE</p><h3>One snapshot.<br>Many ways to explore.</h3><p>The charts describe catalog metadata such as release year, country, category, rating, and runtime. Audience and business performance measures are not included in this source.</p><a href="#data-notes" class="text-link">Read data notes <span>↓</span></a></article>
+          </div>
+        </section>
+
+        <section class="section-block" id="geography" aria-labelledby="geography-title">
+          <div class="section-heading"><div><p class="eyebrow">GLOBAL REACH</p><h2 id="geography-title">Where stories are listed</h2></div><span class="section-meta">COUNTRY BREAKDOWN</span></div>
+          <article class="chart-card"><div class="chart-heading"><div><h3>Top countries by title count</h3><p>Which countries are most represented in the catalog?</p></div><span class="unit-pill">Unique titles</span></div><div class="chart-stage chart-stage-tall"><canvas id="country-chart" role="img" aria-label="Horizontal bar chart of titles by country"></canvas><div class="chart-empty">Dataset results will appear here after backend connection.</div></div><div class="chart-footnote">Country values can overlap when a title lists more than one country.</div></article>
+        </section>
+
+        <section class="section-block" id="categories" aria-labelledby="categories-title">
+          <div class="section-heading"><div><p class="eyebrow">CONTENT THEMES</p><h2 id="categories-title">Genres &amp; categories</h2></div><span class="section-meta">LISTED IN METADATA</span></div>
+          <article class="chart-card"><div class="chart-heading"><div><h3>Top 10 listed categories</h3><p>Which categories appear most often in the catalog?</p></div><span class="unit-pill">Unique titles</span></div><div class="chart-stage chart-stage-tall"><canvas id="genre-chart" role="img" aria-label="Horizontal bar chart of top categories"></canvas><div class="chart-empty">Dataset results will appear here after backend connection.</div></div><div class="chart-footnote">Category counts overlap; frequency is not the same as audience popularity.</div></article>
+        </section>
+
+        <section class="section-block" id="trends" aria-labelledby="trends-title">
+          <div class="section-heading"><div><p class="eyebrow">TIME &amp; CATALOG HISTORY</p><h2 id="trends-title">Two different timelines</h2></div><span class="section-meta">RELEASE ≠ ADDITION</span></div>
+          <div class="chart-grid two-col">
+            <article class="chart-card"><div class="chart-heading"><div><h3>Titles by release year</h3><p>When were the listed titles released?</p></div><span class="unit-pill">Release year</span></div><div class="chart-stage"><canvas id="release-chart" role="img" aria-label="Line chart of titles by release year"></canvas><div class="chart-empty">Dataset results will appear here after backend connection.</div></div></article>
+            <article class="chart-card"><div class="chart-heading"><div><h3>Titles added to the catalog</h3><p>When were titles added, by content type?</p></div><span class="unit-pill">Addition year</span></div><div class="chart-stage"><canvas id="additions-chart" role="img" aria-label="Area chart of title additions by year"></canvas><div class="chart-empty">Dataset results will appear here after backend connection.</div></div><div class="chart-footnote">Addition counts are not net growth; removal history is unavailable.</div></article>
+          </div>
+        </section>
+
+        <section class="section-block" id="ratings" aria-labelledby="ratings-title">
+          <div class="section-heading"><div><p class="eyebrow">CLASSIFICATION</p><h2 id="ratings-title">Ratings in the catalog</h2></div><span class="section-meta">SOURCE LABELS</span></div>
+          <article class="chart-card"><div class="chart-heading"><div><h3>Content rating distribution</h3><p>How are the listed ratings distributed?</p></div><span class="unit-pill">Title share</span></div><div class="chart-stage chart-stage-donut"><canvas id="rating-chart" role="img" aria-label="Pie chart of rating distribution"></canvas><div class="chart-empty">Dataset results will appear here after backend connection.</div></div><div class="chart-footnote">Rating labels are metadata. Missing or corrected values will be identified.</div></article>
+        </section>
+
+        <section class="section-block" id="duration" aria-labelledby="duration-title">
+          <div class="section-heading"><div><p class="eyebrow">TITLE LENGTH</p><h2 id="duration-title">Runtime &amp; seasons</h2></div><span class="section-meta">UNITS KEPT SEPARATE</span></div>
+          <div class="chart-grid two-col">
+            <article class="chart-card"><div class="chart-heading"><div><h3>Movie runtime distribution</h3><p>How long are the listed movies?</p></div><span class="unit-pill">Minutes</span></div><div class="chart-stage"><canvas id="runtime-chart" role="img" aria-label="Histogram of movie runtime in minutes"></canvas><div class="chart-empty">Dataset results will appear here after backend connection.</div></div></article>
+            <article class="chart-card"><div class="chart-heading"><div><h3>TV Shows by season count</h3><p>How many seasons are listed per show?</p></div><span class="unit-pill">Seasons</span></div><div class="chart-stage"><canvas id="seasons-chart" role="img" aria-label="Bar chart of TV shows by season count"></canvas><div class="chart-empty">Dataset results will appear here after backend connection.</div></div><div class="chart-footnote">Season count does not show episode count or viewing time.</div></article>
+          </div>
+        </section>
+
+        <section class="data-notes" id="data-notes"><div class="note-icon">i</div><div><strong>How to interpret this dashboard</strong><p>Source: Netflix titles CSV supplied for this project. This is a catalog snapshot. It contains no customer activity, views, watch time, revenue, cost, licensing, or regional availability measures. Multi-value country and category counts overlap.</p></div></section>
+        <footer class="page-footer"><span>NETFLIX CATALOG ANALYSIS</span><span>Descriptive metadata · generated from the supplied dataset</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

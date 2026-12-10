@@ -1,0 +1,3 @@
+type,unit,records,minimum,q1,median,mean,q3,maximum
+Movie,minutes,6131,3.0,87.0,98.0,99.56,114.0,312.0
+TV Show,seasons,2676,1.0,1.0,1.0,1.76,2.0,17.0
